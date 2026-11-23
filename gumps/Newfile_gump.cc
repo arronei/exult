@@ -487,7 +487,7 @@ void Newfile_gump::paint() {
 	if (details && party) {
 		int i;
 
-		// ponytail: panel art was tuned for 2 rows of 4 (8 shown, party_size
+		// TODO: arronei: panel art was tuned for 2 rows of 4 (8 shown, party_size
 		// up to 9). Beyond that, split evenly across the same two rows and
 		// shrink spacing to fit rather than clipping the newest members.
 		constexpr int native_per_row = 4;

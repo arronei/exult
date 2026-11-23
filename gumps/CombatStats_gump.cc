@@ -39,7 +39,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 static const int colx    = 110;
 static const int coldx   = 29;
 static const int rowy[7] = {15, 29, 42, 73, 87, 93, 106};
-// ponytail: gumps/cstats/N art only has frames for party_size 1-9 (Avatar +
+// TODO: arronei: gumps/cstats/N art only has frames for party_size 1-9 (Avatar +
 // up to 8). Sizes above that reuse the widest frame and squeeze columns to
 // fit the same span instead of overflowing the gump. Real fix is new art
 // frames sized for party_size up to EXULT_PARTY_MAX + 1.
