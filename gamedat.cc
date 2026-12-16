@@ -591,7 +591,7 @@ void Game_window::read_saveinfo(IDataSource* in, SaveGame_Details*& details, Sav
 	// A party size of 0 or less leaves 'party' null; the load menu skips a
 	// null party.
 	party = details->party_size > 0 ? new SaveGame_Party[details->party_size] : nullptr;
-	for (i = 0; i < 8 && i < details->party_size; i++) {
+	for (i = 0; i < EXULT_PARTY_MAX + 1 && i < details->party_size; i++) {
 		in->read(party[i].name, 18);
 		// The file may hold no zero byte in the name.
 		party[i].name[sizeof(party[i].name) - 1] = 0;
