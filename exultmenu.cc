@@ -271,7 +271,11 @@ std::unique_ptr<MenuList> ExultMenu::create_main_menu(int first) {
 		throw quit_exception();
 	}
 	Shape_frame* logo = exult_flx.get_shape(EXULT_FLX_EXULT_LOGO_SHP, 1);
-	int          ypos = centery + logo->get_height() / 2 + 15;
+	if (logo == nullptr) {
+		std::cerr << "Exult.flx file is corrupted. Please reinstall Exult." << std::endl;
+		throw quit_exception();
+	}
+	int ypos = centery + logo->get_height() / 2 + 15;
 
 	std::vector<ModManager>& game_list   = gamemanager->get_game_list();
 	const int                num_choices = game_list.size();
@@ -347,7 +351,11 @@ std::unique_ptr<MenuList> ExultMenu::create_mods_menu(ModManager* selgame, int f
 	auto menu = std::make_unique<MenuList>();
 
 	Shape_frame* logo = exult_flx.get_shape(EXULT_FLX_EXULT_LOGO_SHP, 1);
-	int          ypos = centery + logo->get_height() / 2 + 15;
+	if (logo == nullptr) {
+		std::cerr << "Exult.flx file is corrupted. Please reinstall Exult." << std::endl;
+		throw quit_exception();
+	}
+	int ypos = centery + logo->get_height() / 2 + 15;
 
 	std::vector<ModInfo>& mod_list    = selgame->get_mod_list();
 	const int             num_choices = mod_list.size();
