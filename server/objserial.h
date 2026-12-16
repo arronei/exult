@@ -74,12 +74,23 @@ public:
 
 	template <typename T>
 	Serial_in& operator<<(T& v) {
-		v = little_endian::ReadN<T>(buf);
+		// A short message reads as zero instead of running past its end.
+		if (buf + sizeof(T) <= end) {
+			v = little_endian::ReadN<T>(buf);
+		} else {
+			v   = T{};
+			buf = end;
+		}
 		return *this;
 	}
 
 	Serial_in& operator<<(bool& v) {
-		v = Read1(buf) != 0;
+		if (buf + 1 <= end) {
+			v = Read1(buf) != 0;
+		} else {
+			v   = false;
+			buf = end;
+		}
 		return *this;
 	}
 

@@ -458,9 +458,10 @@ unique_ptr<unsigned char[]> Combo::write(int& datalen    // Actual length of dat
 ) {
 	const int namelen = name.length();    // Name length.
 	// Room for our data + members.
-	auto           buf = make_unique<unsigned char[]>(namelen + 1 + 7 * 4 + members.size() * (5 * 4));
-	unsigned char* ptr = buf.get();
-	Serial_out     out(ptr);
+	const size_t   buflen = namelen + 1 + 7 * 4 + members.size() * (5 * 4);
+	auto           buf    = make_unique<unsigned char[]>(buflen);
+	unsigned char* ptr    = buf.get();
+	Serial_out     out(ptr, buf.get() + buflen);
 	out << name;
 	out << hot_index << starttx << startty;
 	out << static_cast<short>(members.size());    // # members to follow.

@@ -37,12 +37,13 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  *  Write out a string.
  */
 Serial_out& Serial_out::operator<<(std::string& s) {
-	const char*    str = s.c_str();
-	const uint32_t len = std::strlen(str);    // Get length.
-	*this << len;                             // First the length (bounds-checked above).
-	// Never write more bytes than the caller-supplied buffer has room for.
-	const size_t remaining = buf <= end ? static_cast<size_t>(end - buf) : 0;
-	const size_t safe_len  = std::min<size_t>(len, remaining);
+	const char*  str = s.c_str();
+	const size_t len = std::strlen(str);    // Get length.
+	// Never write more bytes than the caller-supplied buffer has room for,
+	// and write the length we actually send so the reader stays in sync.
+	const size_t remaining = buf + sizeof(uint32_t) <= end ? static_cast<size_t>(end - buf) - sizeof(uint32_t) : 0;
+	const auto   safe_len  = static_cast<uint32_t>(std::min(len, remaining));
+	*this << safe_len;                  // First the length.
 	std::memcpy(buf, str, safe_len);    // Then the bytes.
 	buf += safe_len;
 	return *this;
@@ -171,6 +172,8 @@ static void Npc_actor_io(
 	}
 	io << attack_mode << alignment << oflags << xflags << type_flags;
 	io << num_schedules;
+	// Callers have room for 8 schedules; ignore a bad count from the wire.
+	num_schedules = std::clamp<short>(num_schedules, 0, 8);
 	for (i = 0; i < num_schedules; i++) {
 		io << schedules[i].time << schedules[i].type << schedules[i].tx << schedules[i].ty << schedules[i].tz;
 	}
