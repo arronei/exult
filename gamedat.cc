@@ -580,6 +580,10 @@ void Game_window::read_saveinfo(IDataSource* in, SaveGame_Details*& details, Sav
 
 	details->save_count = in->read2();
 	details->party_size = in->read1();
+	// Never trust more members than Exult can hold; the rest aren't read.
+	if (details->party_size > EXULT_PARTY_MAX + 1) {
+		details->party_size = EXULT_PARTY_MAX + 1;
+	}
 
 	details->unused = in->read1();    // Unused
 
