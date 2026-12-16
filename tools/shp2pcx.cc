@@ -41,6 +41,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #	pragma GCC diagnostic pop
 #endif    // __GNUC__
 
+#include <algorithm>
 #include <cassert>
 #include <cstdio>
 #include <cstring>
@@ -228,19 +229,13 @@ u7shape* load_shape(char* filename) {
 				const int offsetX = read2signed(fp);
 				const int offsetY = read2signed(fp);
 
-				const int temp_int = (frame->leftY + offsetY) * frame->width + (frame->leftX + offsetX);
+				const long pix_count = static_cast<long>(frame->width) * frame->height;
+				// Clamp the offset before forming a pointer from it.
+				const long temp_int = std::clamp(
+						static_cast<long>(frame->leftY + offsetY) * frame->width + (frame->leftX + offsetX), 0L, pix_count);
 
-				uint8* pixptr = frame->pixels;
-				pixptr        = pixptr + temp_int;
-
-				uint8* const pixend = frame->pixels + frame->width * frame->height;
-
-				if (pixptr < frame->pixels) {
-					pixptr = frame->pixels;
-				}
-				if (pixptr > pixend) {
-					pixptr = pixend;
-				}
+				uint8*       pixptr = frame->pixels + temp_int;
+				uint8* const pixend = frame->pixels + pix_count;
 				if (slice_type) {    // Compressed
 					while (slice_length > 0) {
 						const uint8 block        = read1(fp);
