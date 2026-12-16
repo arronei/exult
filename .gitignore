@@ -336,3 +336,8 @@ android/lib/build/
 docs/xml/web_tmp/docs.html
 docs/xml/web_tmp/faq.html
 docs/xml/web_tmp/studio.html
+
+# Fork-local
+blackgate/
+/graphify-out
+/msvcstuff/data/exult_studio.glade
