@@ -118,6 +118,7 @@ void Game_window::restore_flex_files(IDataSource& in, const char* basepath) {
 		char fname[50];       // Set up name.
 		strcpy(fname, basepath);
 		in.read(&fname[baselen], 13);
+		fname[baselen + 13] = 0;    // The save may hold no zero byte.
 		size_t namelen = strlen(fname);
 		// Watch for names ending in '.'.
 		if (fname[namelen - 1] == '.') {
